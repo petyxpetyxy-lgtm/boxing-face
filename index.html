@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0812">
+  <title>Бокс-машина — держи удар</title>
+  <meta name="description" content="Тыкай по лицу — получай перчаткой. Синяки, фингалы и нокаут гарантированы.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+
+  <!-- фон: зал, прожекторы, верёвки, пыль -->
+  <div class="hall" aria-hidden="true">
+    <div class="beam beam-l"></div>
+    <div class="beam beam-r"></div>
+    <div class="floor-glow"></div>
+    <div class="ropes">
+      <i class="rope r1"></i><i class="rope r2"></i>
+      <i class="rope r3"></i><i class="rope r4"></i>
+    </div>
+    <div class="vignette"></div>
+    <div class="dust" id="dust"></div>
+  </div>
+
+  <header class="hero">
+    <h1 class="brand"><span class="emoji">🥊</span><span class="brand-text">БОКС-МАШИНА</span><span class="emoji">🥊</span></h1>
+    <p class="tagline">жми на лицо — держи удар</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="poster-wrap">
+      <div class="poster-glow" aria-hidden="true"></div>
+      <div class="poster" id="poster" role="button" tabindex="0" aria-label="Бить по лицу">
+        <img class="face" id="face" src="face.jpg" alt="Соперник" draggable="false">
+        <div class="damage" id="damage" aria-hidden="true"></div>
+        <div class="hit-hint" id="hint" aria-hidden="true">тыкай по лицу 👊</div>
+        <div class="poster-vignette" aria-hidden="true"></div>
+      </div>
+      <span class="tape tape-tl" aria-hidden="true"></span>
+      <span class="tape tape-br" aria-hidden="true"></span>
+    </div>
+  </main>
+
+  <section class="controls">
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-lbl">удары</span>
+        <b class="stat-val" id="hitsVal">0</b>
+      </div>
+      <div class="stat stat-combo" id="comboStat">
+        <span class="stat-lbl">серия</span>
+        <b class="stat-val" id="comboVal">x1</b>
+      </div>
+      <div class="stat">
+        <span class="stat-lbl">время</span>
+        <b class="stat-val" id="timeVal">0:00</b>
+      </div>
+    </div>
+
+    <div class="hp">
+      <div class="hp-head">
+        <span class="hp-lbl">прочность лица</span>
+        <span class="hp-pct" id="hpPct">100%</span>
+      </div>
+      <div class="hp-bar"><i class="hp-fill" id="hpFill"></i></div>
+    </div>
+
+    <div class="foot">
+      <button class="icon-btn" id="muteBtn" aria-label="Звук" title="Звук">🔊</button>
+      <span class="best">рекорд: <b id="bestVal">—</b></span>
+      <button class="icon-btn" id="resetBtn" aria-label="Сбросить" title="Сбросить">↺</button>
+    </div>
+  </section>
+
+  <!-- нокаут -->
+  <div class="ko" id="ko" aria-hidden="true">
+    <div class="ko-card">
+      <div class="ko-stars" aria-hidden="true"><i>⭐</i><i>⭐</i><i>⭐</i></div>
+      <div class="ko-face" aria-hidden="true">
+        <img src="face.jpg" alt="">
+        <span class="ko-x x1">✕</span>
+        <span class="ko-x x2">✕</span>
+        <span class="ko-plaster"></span>
+      </div>
+      <h2 class="ko-title">Технический нокаут</h2>
+      <p class="ko-sub">соперник отправлен в глубокий нокдаун</p>
+      <div class="ko-stats">
+        <div><span>ударов</span><b id="koHits">0</b></div>
+        <div><span>лучшая серия</span><b id="koCombo">x1</b></div>
+        <div><span>время</span><b id="koTime">0:00</b></div>
+      </div>
+      <button class="ko-btn" id="againBtn">ЕЩЁ РАЗ 🥊</button>
+      <p class="ko-best">рекорд: <b id="koBest">—</b></p>
+    </div>
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
